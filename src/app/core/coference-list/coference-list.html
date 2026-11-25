@@ -1,0 +1,38 @@
+<h1>{{ title }}</h1>
+
+<div class="container mb-3">
+  <!-- Two-way Binding [(ngModel)] -->
+  <input type="text" class="form-control" placeholder="Taper le titre" [(ngModel)]="searchItem" />
+</div>
+
+<div class="container" style="display: flex; flex-wrap: wrap; gap: 20px;">
+  @for (conf of search(); track conf.id) {
+    @if (conf.nbPlaces > 0) {
+      <div class="card" style="width: 18rem;">
+        <!-- Property Binding [src] -->
+        <img [src]="conf.imageUrl" class="card-img-top" [alt]="conf.titre">
+        <div class="card-body">
+          <!-- Interpolation {{ }} + pipes -->
+          <h5 class="card-title">{{ conf.titre | uppercase }}</h5>
+          <p class="card-text">{{ conf.category }}</p>
+          <p class="card-text">{{ conf.date | date:'dd/MM/yyyy' }}</p>
+          <!-- Event Binding (click) -->
+          <button type="button" class="btn btn-primary" (click)="addToFavorites(conf)">Add to Favorites</button>
+        </div>
+      </div>
+    }
+  } @empty {
+    <p>Aucune conférence disponible.</p>
+  }
+</div>
+
+<div class="container mt-4">
+  <h3>Mes favoris ({{ favoritesListe().length }})</h3>
+  <ul>
+    @for (fconf of favoritesListe(); track fconf.id) {
+      <li>{{ fconf.titre }}</li>
+    } @empty {
+      <p>Aucune conférence favorite.</p>
+    }
+  </ul>
+</div>
