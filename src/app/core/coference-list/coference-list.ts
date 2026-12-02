@@ -2,10 +2,12 @@ import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../../models/conference';
+import { Card } from '../card/card';
+import { Favorite } from '../favorite/favorite';
 
 @Component({
   selector: 'app-coference-list',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, Card,Favorite],
   templateUrl: './coference-list.html',
   styleUrl: './coference-list.css',
 })
@@ -41,6 +43,13 @@ export class CoferenceList {
     } else {
       alert('Cette conférence est déjà dans vos favoris !');
     }
+  }
+
+  // reçoit l'id envoyé par la carte (output like) et ajoute un like
+  onLike(id: number): void {
+    this.confList.update(liste =>
+      liste.map(c => c.id === id ? { ...c, nbLikes: c.nbLikes + 1 } : c)
+    );
   }
 
   search(): Conference[] {

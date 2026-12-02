@@ -1,0 +1,33 @@
+<h1>{{ title }}</h1>
+
+<div class="container mb-3">
+  <!-- Two-way Binding [(ngModel)] -->
+  <input type="text" class="form-control" placeholder="Taper le titre" [(ngModel)]="searchItem" />
+</div>
+
+<div class="container" style="display: flex; flex-wrap: wrap; gap: 20px;">
+  @for (conf of search(); track conf.id) {
+    @if (conf.nbPlaces > 0) {
+      <!-- PARENT → ENFANT : [conf] (property binding vers l'input)
+           ENFANT → PARENT : (addFavorite) et (like) (event binding sur les outputs) -->
+      <app-card
+        [conf]="conf"
+        buttonLabel="⭐ Favori"
+        (addFavorite)="addToFavorites($event)"
+        (like)="onLike($event)" />
+    }
+  } @empty {
+    <p>Aucune conférence disponible.</p>
+  }
+</div>
+
+<div class="container mt-4">
+  <h3>Mes favoris ({{ favoritesListe().length }})</h3>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+    @for (fconf of favoritesListe(); track fconf.id) {
+      <app-favorite [favConf]="fconf" />
+    } @empty {
+      <p>Aucune conférence favorite.</p>
+    }
+  </div>
+</div>

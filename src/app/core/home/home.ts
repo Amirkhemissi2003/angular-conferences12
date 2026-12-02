@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { CoferenceList } from '../coference-list/coference-list';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home',
-  imports: [CoferenceList],
+  imports: [RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
