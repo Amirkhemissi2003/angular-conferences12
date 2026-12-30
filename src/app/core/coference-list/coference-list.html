@@ -1,28 +1,38 @@
-<h1>{{ title }}</h1>
+<div class="container py-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>{{ title }}</h1>
+    <a class="btn btn-success" routerLink="/conferences/add">+ Ajouter une conférence</a>
+  </div>
 
-<div class="container mb-3">
-  <!-- Two-way Binding [(ngModel)] -->
-  <input type="text" class="form-control" placeholder="Taper le titre" [(ngModel)]="searchItem" />
-</div>
+  <!-- Two-way Binding [(ngModel)] avec le signal searchItem -->
+  <input type="text" class="form-control mb-3" placeholder="Taper le titre" [(ngModel)]="searchItem" />
 
-<div class="container" style="display: flex; flex-wrap: wrap; gap: 20px;">
-  @for (conf of search(); track conf.id) {
-    @if (conf.nbPlaces > 0) {
-      <!-- PARENT → ENFANT : [conf] (property binding vers l'input)
-           ENFANT → PARENT : (addFavorite) et (like) (event binding sur les outputs) -->
-      <app-card
-        [conf]="conf"
-        buttonLabel="⭐ Favori"
-        (addFavorite)="addToFavorites($event)"
-        (like)="onLike($event)" />
-    }
-  } @empty {
-    <p>Aucune conférence disponible.</p>
+  <!-- Ch6 : état de la requête HTTP affiché grâce aux signals -->
+  @if (loading()) {
+    <div class="alert alert-info">Chargement des conférences...</div>
   }
-</div>
+  @if (error(); as message) {
+    <div class="alert alert-danger">{{ message }}</div>
+  }
 
-<div class="container mt-4">
-  <h3>Mes favoris ({{ favoritesListe().length }})</h3>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    @for (conf of filteredList(); track conf.id) {
+      @if (conf.nbPlaces > 0) {
+        <!-- PARENT → ENFANT : [conf]   |   ENFANT → PARENT : (addFavorite) et (like) -->
+        <app-card
+          [conf]="conf"
+          buttonLabel="⭐ Favori"
+          (addFavorite)="addToFavorites($event)"
+          (like)="onLike($event)" />
+      }
+    } @empty {
+      @if (!loading()) {
+        <p>Aucune conférence disponible.</p>
+      }
+    }
+  </div>
+
+  <h3 class="mt-4">Mes favoris ({{ favoritesListe().length }})</h3>
   <div style="display: flex; flex-wrap: wrap; gap: 10px;">
     @for (fconf of favoritesListe(); track fconf.id) {
       <app-favorite [favConf]="fconf" />

@@ -1,0 +1,88 @@
+<div class="container py-4" style="max-width: 40rem;">
+  <h1>Ajouter une conférence</h1>
+
+  <!-- [formGroup] relie le <form> au FormGroup du TS ; (ngSubmit) gère la soumission -->
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+    <div class="mb-3">
+      <label class="form-label" for="titre">Titre</label>
+      <input id="titre" class="form-control" formControlName="titre"
+             [class.is-invalid]="f.titre.invalid && f.titre.touched">
+      @if (f.titre.touched && f.titre.hasError('required')) {
+        <div class="invalid-feedback">Le titre est obligatoire.</div>
+      }
+      @if (f.titre.hasError('minlength')) {
+        <div class="invalid-feedback">Au moins 3 caractères.</div>
+      }
+      <!-- Signal issu de valueChanges -->
+      <small class="text-muted">Aperçu : {{ titreSaisi() }}</small>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="description">Description</label>
+      <textarea id="description" class="form-control" rows="3" formControlName="description"
+                [class.is-invalid]="f.description.invalid && f.description.touched"></textarea>
+      @if (f.description.touched && f.description.invalid) {
+        <div class="invalid-feedback">Description obligatoire (10 caractères minimum).</div>
+      }
+    </div>
+
+    <div class="row">
+      <div class="col mb-3">
+        <label class="form-label" for="date">Date</label>
+        <input id="date" type="date" class="form-control" formControlName="date"
+               [class.is-invalid]="f.date.invalid && f.date.touched">
+        @if (f.date.touched && f.date.invalid) {
+          <div class="invalid-feedback">La date est obligatoire.</div>
+        }
+      </div>
+      <div class="col mb-3">
+        <label class="form-label" for="lieu">Lieu</label>
+        <input id="lieu" class="form-control" formControlName="lieu"
+               [class.is-invalid]="f.lieu.invalid && f.lieu.touched">
+        @if (f.lieu.touched && f.lieu.invalid) {
+          <div class="invalid-feedback">Le lieu est obligatoire.</div>
+        }
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col mb-3">
+        <label class="form-label" for="prix">Prix (DT)</label>
+        <input id="prix" type="number" class="form-control" formControlName="prix"
+               [class.is-invalid]="f.prix.invalid && f.prix.touched">
+        @if (f.prix.hasError('min')) {
+          <div class="invalid-feedback">Le prix ne peut pas être négatif.</div>
+        }
+      </div>
+      <div class="col mb-3">
+        <label class="form-label" for="nbPlaces">Nombre de places</label>
+        <input id="nbPlaces" type="number" class="form-control" formControlName="nbPlaces"
+               [class.is-invalid]="f.nbPlaces.invalid && f.nbPlaces.touched">
+        @if (f.nbPlaces.hasError('min')) {
+          <div class="invalid-feedback">Au moins 1 place.</div>
+        }
+      </div>
+      <div class="col mb-3">
+        <label class="form-label" for="category">Catégorie</label>
+        <select id="category" class="form-select" formControlName="category">
+          @for (c of categories; track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <!-- Signal issu de statusChanges -->
+    <p>Statut du formulaire :
+      <span class="badge" [class.bg-success]="status() === 'VALID'" [class.bg-danger]="status() !== 'VALID'">{{ status() }}</span>
+    </p>
+
+    @if (erreurEnvoi(); as msg) {
+      <div class="alert alert-danger">{{ msg }}</div>
+    }
+
+    <button type="submit" class="btn btn-success me-2" [disabled]="envoiEnCours()">Enregistrer</button>
+    <a class="btn btn-secondary" routerLink="/conferences">Annuler</a>
+  </form>
+</div>

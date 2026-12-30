@@ -1,0 +1,26 @@
+<div class="container py-4">
+  @if (conference(); as conf) {
+    <div class="card mx-auto" style="max-width: 40rem;">
+      <img [src]="conf.imageUrl" class="card-img-top" [alt]="conf.titre">
+      <div class="card-body">
+        <h2 class="card-title">{{ conf.titre }}</h2>
+        <p class="text-muted">{{ conf.category }} · {{ conf.lieu }} · {{ conf.date | date:'fullDate' }}</p>
+        <p>{{ conf.description }}</p>
+        <ul class="list-unstyled">
+          <li><strong>Prix :</strong> {{ conf.prix | currency:'TND' }}</li>
+          <li><strong>Places restantes :</strong>
+            @if (conf.nbPlaces > 0) { {{ conf.nbPlaces }} } @else { <span class="badge bg-danger">Complet</span> }
+          </li>
+          <li><strong>Likes :</strong> {{ conf.nbLikes }}</li>
+        </ul>
+        <button type="button" class="btn btn-secondary me-2" (click)="retour()">← Retour</button>
+        <button type="button" class="btn btn-danger" (click)="supprimer(conf)">Supprimer</button>
+      </div>
+    </div>
+  } @else if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+    <a routerLink="/conferences">Retour à la liste</a>
+  } @else {
+    <p>Chargement...</p>
+  }
+</div>

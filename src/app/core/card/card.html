@@ -7,7 +7,9 @@
     <p class="card-text">{{ conf().date | date:'dd/MM/yyyy' }}</p>
     <p class="card-text fw-bold">{{ conf().prix }} DT</p>
 
-    <button type="button" class="btn btn-primary me-2" (click)="onAddFavorite()">{{ buttonLabel() }}</button>
-    <button type="button" class="btn btn-outline-danger" (click)="onLike()">❤️ {{ conf().nbLikes }}</button>
+    <button type="button" class="btn btn-primary btn-sm me-2" (click)="onAddFavorite()">{{ buttonLabel() }}</button>
+    <button type="button" class="btn btn-outline-danger btn-sm me-2" (click)="onLike()">❤️ {{ conf().nbLikes }}</button>
+    <!-- Ch4 : navigation vers une route paramétrée /conferences/:id -->
+    <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/conferences', conf().id]">Détails</a>
   </div>
 </div>

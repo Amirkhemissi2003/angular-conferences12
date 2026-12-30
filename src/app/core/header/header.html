@@ -9,7 +9,8 @@
         <!-- routerLink : navigation SANS recharger la page (SPA)
              routerLinkActive : ajoute la classe "active" sur le lien de la page courante -->
         <a class="nav-link" routerLink="/home" routerLinkActive="active">Accueil</a>
-        <a class="nav-link" routerLink="/conferences" routerLinkActive="active">Conférences</a>
+        <a class="nav-link" routerLink="/conferences" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Conférences</a>
+        <a class="nav-link" routerLink="/conferences/add" routerLinkActive="active">Ajouter</a>
       </div>
     </div>
   </div>
